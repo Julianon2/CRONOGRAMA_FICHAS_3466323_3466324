@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronograma de Sesiones — Fichas 3466323 y 3466324 | SENA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sena-verde: #39a900;
+  --sena-verde-dark: #2d8400;
+  --sena-verde-glow: rgba(57,169,0,0.10);
+  --sena-verde-border: rgba(57,169,0,0.30);
+  --sena-naranja: #ff6b00;
+  --sena-naranja-glow: rgba(255,107,0,0.10);
+  --sena-naranja-border: rgba(255,107,0,0.30);
+  --texto: #1a1a2e;
+  --texto-dim: rgba(26,26,46,0.62);
+  --texto-dimmer: rgba(26,26,46,0.38);
+  --bg: #f8fafc;
+  --bg-alt: #f4f7f2;
+  --borde: #e2e8f0;
+  --acento-azul: #3b82f6;
+  --acento-azul-glow: rgba(59,130,246,0.10);
+  --acento-purpura: #8b5cf6;
+  --acento-purpura-glow: rgba(139,92,246,0.10);
+  --alerta-amarillo: #f59e0b;
+  --alerta-amarillo-glow: rgba(245,158,11,0.10);
+  --alerta-rojo: #ef4444;
+  --alerta-rojo-glow: rgba(239,68,68,0.10);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Inter',sans-serif; color:var(--texto); background:var(--bg); line-height:1.6; overflow-x:hidden; }
+
+.topbar { position:sticky; top:0; z-index:100; background:rgba(255,255,255,0.95); backdrop-filter:blur(16px); border-bottom:2px solid var(--sena-verde); padding:12px 32px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 12px var(--sena-verde-glow); flex-wrap:wrap; gap:12px; }
+.topbar-left { display:flex; align-items:center; gap:16px; }
+.sena-logo { background:var(--sena-verde); color:#fff; font-weight:900; font-size:18px; padding:8px 16px; border-radius:8px; letter-spacing:1px; }
+.topbar-brand { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--sena-verde-dark); }
+.topbar-sub { font-size:12px; color:var(--texto-dimmer); margin-top:2px; }
+
+.slide { min-height:100vh; padding:80px 48px; position:relative; }
+.slide-inner { max-width:1200px; margin:0 auto; }
+
+.bg-dots { position:absolute; inset:0; background-image:radial-gradient(var(--sena-verde-border) 1px, transparent 1px); background-size:28px 28px; pointer-events:none; opacity:0.4; }
+.bg-glow { position:absolute; width:600px; height:600px; border-radius:50%; filter:blur(120px); opacity:0.2; pointer-events:none; z-index:0; }
+.bg-glow.g1 { background:radial-gradient(circle, var(--sena-verde-glow), transparent 70%); top:-200px; left:-200px; }
+.bg-glow.g2 { background:radial-gradient(circle, var(--sena-naranja-glow), transparent 70%); bottom:-200px; right:-200px; }
+
+.portada-sena-tag { display:inline-flex; align-items:center; gap:8px; background:var(--sena-verde-glow); border:1px solid var(--sena-verde-border); padding:10px 20px; border-radius:30px; font-size:12px; font-weight:700; color:var(--sena-verde-dark); letter-spacing:1.5px; margin-bottom:32px; position:relative; z-index:1; }
+.portada-sena-tag .dot { width:6px; height:6px; background:var(--sena-verde); border-radius:50%; animation:blink 1.5s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+.portada-titulo { font-family:'Syne',sans-serif; font-size:clamp(36px,6vw,58px); font-weight:800; line-height:1.15; margin-bottom:24px; color:var(--texto); position:relative; z-index:1; }
+.portada-titulo .linea2 { display:block; background:linear-gradient(135deg, var(--sena-verde), var(--sena-naranja)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.portada-desc { font-size:clamp(15px,1.8vw,19px); color:var(--texto-dim); max-width:780px; margin-bottom:40px; position:relative; z-index:1; line-height:1.7; }
+
+/* SELECTOR DE FICHA */
+.ficha-selector { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:24px; position:relative; z-index:1; max-width:900px; }
+.ficha-card { background:rgba(255,255,255,0.95); border:2px solid var(--borde); border-radius:20px; padding:32px; cursor:pointer; transition:all .3s; text-align:left; }
+.ficha-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,0.10); border-color:var(--sena-verde-border); }
+.ficha-card.active { border-color:var(--sena-verde); box-shadow:0 12px 32px var(--sena-verde-glow); background:linear-gradient(135deg, var(--sena-verde-glow), rgba(255,255,255,0.95)); }
+.ficha-num { font-family:'Syne',sans-serif; font-size:34px; font-weight:800; color:var(--sena-verde-dark); line-height:1; margin-bottom:12px; }
+.ficha-info { display:flex; flex-direction:column; gap:6px; font-size:14px; color:var(--texto-dim); }
+.ficha-info strong { color:var(--texto); }
+.ficha-check { display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:12px; font-weight:700; color:var(--sena-verde); text-transform:uppercase; letter-spacing:0.5px; opacity:0; transition:opacity .2s; }
+.ficha-card.active .ficha-check { opacity:1; }
+
+/* PANEL DE CRONOGRAMA */
+.cronograma-panel { display:none; position:relative; z-index:1; }
+.cronograma-panel.active { display:block; }
+.panel-header { margin:56px 0 32px; }
+.panel-tag { display:inline-block; font-size:11px; font-weight:700; padding:6px 14px; border-radius:20px; letter-spacing:1.2px; margin-bottom:16px; text-transform:uppercase; background:var(--sena-verde-glow); color:var(--sena-verde); border:1px solid var(--sena-verde-border); }
+.panel-titulo { font-family:'Syne',sans-serif; font-size:clamp(24px,3.4vw,36px); font-weight:800; line-height:1.2; color:var(--texto); margin-bottom:12px; }
+.panel-desc { font-size:15px; color:var(--texto-dim); max-width:780px; line-height:1.7; }
+
+.meta-row { display:flex; gap:16px; flex-wrap:wrap; margin:24px 0 8px; }
+.meta-item { background:rgba(255,255,255,0.9); border:1px solid var(--borde); padding:10px 20px; border-radius:12px; font-weight:600; color:var(--texto-dim); font-size:14px; }
+.meta-item strong { display:block; color:var(--texto); font-size:15px; margin-bottom:2px; }
+
+/* CALENDAR CARDS */
+.cal-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:20px; margin:32px 0; position:relative; z-index:1; }
+.cal-card { background:rgba(255,255,255,0.95); border:1px solid var(--borde); border-radius:16px; overflow:hidden; transition:all .3s; display:flex; flex-direction:column; }
+.cal-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,0,0,0.08); }
+.cal-card.hecha { border:2px solid var(--sena-verde); box-shadow:0 8px 24px var(--sena-verde-glow); }
+.cal-card.hoy { border:2px solid var(--acento-azul); box-shadow:0 8px 24px var(--acento-azul-glow); }
+.cal-card.hito { border:2px solid var(--sena-naranja); }
+.cal-header { display:flex; align-items:center; gap:14px; padding:18px 20px; background:linear-gradient(135deg, var(--sena-verde-glow), rgba(255,255,255,0.6)); border-bottom:1px solid var(--borde); }
+.cal-card.hoy .cal-header { background:linear-gradient(135deg, var(--acento-azul-glow), rgba(255,255,255,0.6)); }
+.cal-card.hito .cal-header { background:linear-gradient(135deg, var(--sena-naranja-glow), rgba(255,255,255,0.6)); }
+.cal-daynum { font-family:'Syne',sans-serif; font-size:32px; font-weight:800; color:var(--sena-verde-dark); line-height:1; min-width:44px; text-align:center; }
+.cal-card.hoy .cal-daynum { color:var(--acento-azul); }
+.cal-card.hito .cal-daynum { color:var(--sena-naranja); }
+.cal-daymeta { display:flex; flex-direction:column; }
+.cal-month { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--texto-dim); }
+.cal-weekday { font-size:12px; color:var(--texto-dimmer); }
+.cal-sesnum { margin-left:auto; background:var(--sena-verde); color:#fff; font-family:'Syne',sans-serif; font-weight:800; font-size:13px; padding:4px 12px; border-radius:20px; white-space:nowrap; }
+.cal-card.hoy .cal-sesnum { background:var(--acento-azul); }
+.cal-card.hito .cal-sesnum { background:var(--sena-naranja); }
+.cal-body { padding:18px 20px; flex:1; }
+.cal-tema { font-size:14px; color:var(--texto); line-height:1.6; margin-bottom:10px; }
+.cal-badge { display:inline-block; margin-top:4px; margin-right:6px; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; letter-spacing:0.5px; }
+.cal-badge.hecha { background:var(--sena-verde-glow); color:var(--sena-verde-dark); border:1px solid var(--sena-verde-border); }
+.cal-badge.hoy { background:var(--acento-azul-glow); color:var(--acento-azul); border:1px solid rgba(59,130,246,0.3); }
+.cal-badge.social { background:var(--sena-naranja-glow); color:var(--sena-naranja); border:1px solid var(--sena-naranja-border); }
+.cal-badge.cierre { background:rgba(139,92,246,0.1); color:#8b5cf6; border:1px solid rgba(139,92,246,0.3); }
+.cal-badge.horario { background:var(--bg-alt); color:var(--texto-dim); border:1px solid var(--borde); font-family:'JetBrains Mono',monospace; }
+
+.info-box { border-radius:12px; padding:22px 26px; margin:24px 0; position:relative; z-index:1; border-left:4px solid; }
+.info-box.tip { background:var(--sena-verde-glow); border-color:var(--sena-verde); }
+.info-box.warning { background:rgba(245,158,11,0.10); border-color:#f59e0b; }
+.info-box.info { background:rgba(59,130,246,0.10); border-color:#3b82f6; }
+.info-box-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+.info-box.tip .info-box-label { color:var(--sena-verde); }
+.info-box.warning .info-box-label { color:#f59e0b; }
+.info-box.info .info-box-label { color:#3b82f6; }
+.info-box p { font-size:14.5px; color:var(--texto); line-height:1.7; }
+
+.leyenda { display:flex; flex-wrap:wrap; gap:14px; margin:28px 0; position:relative; z-index:1; }
+.leyenda-item { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--texto-dim); }
+.leyenda-dot { width:14px; height:14px; border-radius:4px; flex-shrink:0; }
+.leyenda-dot.hecha { background:var(--sena-verde); }
+.leyenda-dot.hoy { background:var(--acento-azul); }
+.leyenda-dot.hito { background:var(--sena-naranja); }
+.leyenda-dot.normal { background:var(--borde); border:1px solid var(--texto-dimmer); }
+
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .5s ease, transform .5s ease; }
+.reveal.active { opacity:1; transform:translateY(0); }
+
+@media(max-width:768px){
+  .slide { padding:56px 20px; }
+  .topbar { padding:10px 16px; }
+  .ficha-selector { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="sena-logo">SENA</div>
+    <div>
+      <div class="topbar-brand">GA2-220501121-AA1 · Cronograma por Ficha</div>
+      <div class="topbar-sub">Competencia 220501121 · Julio–Agosto 2026</div>
+    </div>
+  </div>
+</div>
+
+<section class="slide">
+  <div class="bg-dots"></div>
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="slide-inner">
+    <div class="portada-sena-tag"><span class="dot"></span> SENA · Gestión del Desarrollo Administrativo e Innovación</div>
+    <h1 class="portada-titulo reveal">
+      Cronograma de Sesiones
+      <span class="linea2">Selecciona tu ficha para ver tus fechas</span>
+    </h1>
+    <p class="portada-desc reveal">Competencia 220501121 — Operar herramientas informáticas y digitales de acuerdo con protocolos y manuales técnicos. Cada ficha tiene su propio horario y calendario para las 6 sesiones del RAP 1. Elige tu ficha a continuación.</p>
+
+    <div class="ficha-selector reveal">
+      <button class="ficha-card active" id="btn-ficha-1" onclick="mostrarFicha('f3466323')">
+        <div class="ficha-num">Ficha 3466323</div>
+        <div class="ficha-info">
+          <div><strong>Día:</strong> Martes</div>
+          <div><strong>Horario:</strong> 7:30 p.m. – 8:30 p.m.</div>
+          <div><strong>Sesión 1 realizada:</strong> Miércoles 15 de julio</div>
+        </div>
+        <span class="ficha-check">✓ Viendo este cronograma</span>
+      </button>
+      <button class="ficha-card" id="btn-ficha-2" onclick="mostrarFicha('f3466324')">
+        <div class="ficha-num">Ficha 3466324</div>
+        <div class="ficha-info">
+          <div><strong>Día:</strong> Lunes (S5 se mueve a martes por festivo)</div>
+          <div><strong>Horario:</strong> 7:30 p.m. – 8:30 p.m. (S5: 8:30–9:30 p.m.)</div>
+          <div><strong>Sesión 1 realizada:</strong> Miércoles 15 de julio</div>
+        </div>
+        <span class="ficha-check">✓ Viendo este cronograma</span>
+      </button>
+    </div>
+
+    <div class="leyenda reveal">
+      <div class="leyenda-item"><span class="leyenda-dot hecha"></span> Sesión ya realizada</div>
+      <div class="leyenda-item"><span class="leyenda-dot hoy"></span> Próxima sesión</div>
+      <div class="leyenda-item"><span class="leyenda-dot hito"></span> Socialización de evidencia</div>
+      <div class="leyenda-item"><span class="leyenda-dot normal"></span> Sesión pendiente</div>
+    </div>
+
+    <!-- ===================== FICHA 3466323 — MARTES 7:30-8:30 PM ===================== -->
+    <div class="cronograma-panel active" id="panel-f3466323">
+      <div class="panel-header reveal">
+        <span class="panel-tag">Ficha 3466323</span>
+        <h2 class="panel-titulo">Cronograma — Martes, 7:30 p.m. a 8:30 p.m.</h2>
+        <p class="panel-desc">La Sesión 1 se realizó excepcionalmente el miércoles 15 de julio; desde la Sesión 2 el grupo retomó su horario habitual de los martes.</p>
+        <div class="meta-row">
+          <div class="meta-item"><strong>6</strong>sesiones totales</div>
+          <div class="meta-item"><strong>Martes</strong>día habitual</div>
+          <div class="meta-item"><strong>7:30–8:30 p.m.</strong>horario</div>
+        </div>
+      </div>
+
+      <div class="cal-grid reveal">
+        <div class="cal-card hecha">
+          <div class="cal-header"><div class="cal-daynum">15</div><div class="cal-daymeta"><span class="cal-month">Julio</span><span class="cal-weekday">Miércoles (excepción)</span></div><span class="cal-sesnum">S1</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Inducción + Sistemas de información, Teoría General de Sistemas, software y hardware</div>
+            <span class="cal-badge hecha">✓ Realizada</span>
+            <span class="cal-badge horario">7:30–8:30 p.m.</span>
+          </div>
+        </div>
+        <div class="cal-card hecha">
+          <div class="cal-header"><div class="cal-daynum">21</div><div class="cal-daymeta"><span class="cal-month">Julio</span><span class="cal-weekday">Martes</span></div><span class="cal-sesnum">S2</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Redes de información, dispositivos inteligentes, automatización y diferencias funcionales</div>
+            <span class="cal-badge hecha">✓ Realizada</span>
+            <span class="cal-badge horario">7:30–8:30 p.m.</span>
+          </div>
+        </div>
+        <div class="cal-card hoy">
+          <div class="cal-header"><div class="cal-daynum">28</div><div class="cal-daymeta"><span class="cal-month">Julio</span><span class="cal-weekday">Martes</span></div><span class="cal-sesnum">S3</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Presentación y socialización del video expositivo (EV01)</div>
+            <span class="cal-badge hoy">📍 Próxima sesión</span>
+            <span class="cal-badge social">🎤 Socialización</span>
+            <span class="cal-badge horario">7:30–8:30 p.m.</span>
+          </div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-header"><div class="cal-daynum">4</div><div class="cal-daymeta"><span class="cal-month">Agosto</span><span class="cal-weekday">Martes</span></div><span class="cal-sesnum">S4</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Seguridad de la información y protocolos</div>
+            <span class="cal-badge horario">7:30–8:30 p.m.</span>
+          </div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-header"><div class="cal-daynum">11</div><div class="cal-daymeta"><span class="cal-month">Agosto</span><span class="cal-weekday">Martes</span></div><span class="cal-sesnum">S5</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Normas SST en ambientes laborales y protocolos</div>
+            <span class="cal-badge horario">7:30–8:30 p.m.</span>
+          </div>
+        </div>
+        <div class="cal-card hito">
+          <div class="cal-header"><div class="cal-daynum">18</div><div class="cal-daymeta"><span class="cal-month">Agosto</span><span class="cal-weekday">Martes</span></div><span class="cal-sesnum">S6</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Presentación y socialización del informe de normas técnicas y protocolos (EV02) — Cierre AA1</div>
+            <span class="cal-badge cierre">🏁 Cierre</span>
+            <span class="cal-badge horario">7:30–8:30 p.m.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box tip reveal">
+        <div class="info-box-label">📋 Fechas de entrega de evidencias — Ficha 3466323</div>
+        <p><strong>EV01</strong> (video expositivo): socializado el martes 28 de julio → entrega en Zajuna el <strong>miércoles 5 de agosto de 2026</strong> (8 días después). <strong>EV02</strong> (normas técnicas y protocolos): socializado el martes 18 de agosto → entrega en Zajuna el <strong>martes 26 de agosto de 2026</strong> (8 días después).</p>
+      </div>
+    </div>
+
+    <!-- ===================== FICHA 3466324 — LUNES 7:30-8:30 PM (S5 MARTES 8:30-9:30 PM) ===================== -->
+    <div class="cronograma-panel" id="panel-f3466324">
+      <div class="panel-header reveal">
+        <span class="panel-tag">Ficha 3466324</span>
+        <h2 class="panel-titulo">Cronograma — Lunes, 7:30 p.m. a 8:30 p.m.</h2>
+        <p class="panel-desc">La Sesión 1 se realizó el miércoles 15 de julio junto con la otra ficha. Desde la Sesión 2 el grupo tiene su propio horario de los lunes. Como el lunes 17 de agosto es <strong>festivo</strong>, la Sesión 5 se traslada al martes 18 de agosto, de 8:30 a 9:30 p.m., para no cruzarse con la Sesión 6 de la ficha 3466323 ese mismo día.</p>
+        <div class="meta-row">
+          <div class="meta-item"><strong>6</strong>sesiones totales</div>
+          <div class="meta-item"><strong>Lunes</strong>día habitual</div>
+          <div class="meta-item"><strong>7:30–8:30 p.m.</strong>horario habitual</div>
+        </div>
+      </div>
+
+      <div class="cal-grid reveal">
+        <div class="cal-card hecha">
+          <div class="cal-header"><div class="cal-daynum">15</div><div class="cal-daymeta"><span class="cal-month">Julio</span><span class="cal-weekday">Miércoles (excepción)</span></div><span class="cal-sesnum">S1</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Inducción + Sistemas de información, Teoría General de Sistemas, software y hardware</div>
+            <span class="cal-badge hecha">✓ Realizada</span>
+            <span class="cal-badge horario">7:30–8:30 p.m.</span>
+          </div>
+        </div>
+        <div class="cal-card hoy">
+          <div class="cal-header"><div class="cal-daynum">27</div><div class="cal-daymeta"><span class="cal-month">Julio</span><span class="cal-weekday">Lunes</span></div><span class="cal-sesnum">S2</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Redes de información, dispositivos inteligentes, automatización y diferencias funcionales</div>
+            <span class="cal-badge hoy">📍 Próxima sesión</span>
+            <span class="cal-badge horario">7:30–8:30 p.m.</span>
+          </div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-header"><div class="cal-daynum">3</div><div class="cal-daymeta"><span class="cal-month">Agosto</span><span class="cal-weekday">Lunes</span></div><span class="cal-sesnum">S3</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Presentación y socialización del video expositivo (EV01)</div>
+            <span class="cal-badge social">🎤 Socialización</span>
+            <span class="cal-badge horario">7:30–8:30 p.m.</span>
+          </div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-header"><div class="cal-daynum">10</div><div class="cal-daymeta"><span class="cal-month">Agosto</span><span class="cal-weekday">Lunes</span></div><span class="cal-sesnum">S4</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Seguridad de la información y protocolos</div>
+            <span class="cal-badge horario">7:30–8:30 p.m.</span>
+          </div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-header"><div class="cal-daynum">18</div><div class="cal-daymeta"><span class="cal-month">Agosto</span><span class="cal-weekday">Martes (excepción)</span></div><span class="cal-sesnum">S5</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Normas SST en ambientes laborales y protocolos</div>
+            <span class="cal-badge horario">8:30–9:30 p.m.</span>
+          </div>
+        </div>
+        <div class="cal-card hito">
+          <div class="cal-header"><div class="cal-daynum">24</div><div class="cal-daymeta"><span class="cal-month">Agosto</span><span class="cal-weekday">Lunes</span></div><span class="cal-sesnum">S6</span></div>
+          <div class="cal-body">
+            <div class="cal-tema">Presentación y socialización del informe de normas técnicas y protocolos (EV02) — Cierre AA1</div>
+            <span class="cal-badge cierre">🏁 Cierre</span>
+            <span class="cal-badge horario">7:30–8:30 p.m.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box warning reveal">
+        <div class="info-box-label">⚠️ Fecha con horario especial — motivo: festivo</div>
+        <p>El <strong>lunes 17 de agosto es festivo</strong>, por lo que la <strong>Sesión 5</strong> de esta ficha se traslada al <strong>martes 18 de agosto</strong>, de <strong>8:30 p.m. a 9:30 p.m.</strong> (una hora después de lo habitual), para no cruzarse con la Sesión 6 de la ficha 3466323, que se dicta ese mismo martes de 7:30 a 8:30 p.m.</p>
+      </div>
+
+      <div class="info-box tip reveal">
+        <div class="info-box-label">📋 Fechas de entrega de evidencias — Ficha 3466324</div>
+        <p><strong>EV01</strong> (video expositivo): socializado el lunes 3 de agosto → entrega en Zajuna el <strong>martes 11 de agosto de 2026</strong> (8 días después). <strong>EV02</strong> (normas técnicas y protocolos): socializado el lunes 24 de agosto → entrega en Zajuna el <strong>martes 1 de septiembre de 2026</strong> (8 días después).</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function mostrarFicha(id) {
+  document.querySelectorAll('.cronograma-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+
+  document.getElementById('btn-ficha-1').classList.remove('active');
+  document.getElementById('btn-ficha-2').classList.remove('active');
+  if (id === 'f3466323') { document.getElementById('btn-ficha-1').classList.add('active'); }
+  else { document.getElementById('btn-ficha-2').classList.add('active'); }
+
+  document.querySelectorAll('#panel-' + id + ' .reveal').forEach(el => el.classList.add('active'));
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
